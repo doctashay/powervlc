@@ -2761,6 +2761,22 @@ then
 fi
 
 dnl
+dnl Optional IOVideoDecode hardware H.264 decoder (Mac OS X only).
+dnl
+AS_IF([test "${SYS}" = "darwin"], [
+  PKG_ENABLE_MODULES_VLC([IOVIDEODECODE], [], [iovideodecode >= 1.4.0],
+    [IOVideoDecode hardware H.264 decoder], [disabled])
+  AS_IF([test "${enable_iovideodecode}" = "yes"], [
+    VLC_ADD_LIBS([iovideodecode], [-Wl,-framework,IOKit,-framework,CoreFoundation])
+  ])
+], [
+  AC_ARG_ENABLE([iovideodecode],
+    AS_HELP_STRING([--enable-iovideodecode], [IOVideoDecode hardware H.264 decoder]))
+  AS_IF([test "${enable_iovideodecode}" = "yes"],
+    [AC_MSG_ERROR([IOVideoDecode requires Mac OS X])])
+])
+
+dnl
 dnl CrystalHD codec plugin
 dnl
 AC_ARG_ENABLE(crystalhd,
