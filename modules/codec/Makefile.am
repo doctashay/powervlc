@@ -106,6 +106,13 @@ codec_LTLIBRARIES += $(LTLIBwma_fixed)
 
 ### Video codecs ###
 
+libiovideodecode_plugin_la_SOURCES = codec/iovideodecode.c
+libiovideodecode_plugin_la_CFLAGS = $(AM_CFLAGS) $(CFLAGS_iovideodecode)
+libiovideodecode_plugin_la_LIBADD = $(LIBS_iovideodecode)
+libiovideodecode_plugin_la_LDFLAGS = $(AM_LDFLAGS) -rpath '$(codecdir)'
+EXTRA_LTLIBRARIES += libiovideodecode_plugin.la
+codec_LTLIBRARIES += $(LTLIBiovideodecode)
+
 libcdg_plugin_la_SOURCES = codec/cdg.c
 codec_LTLIBRARIES += libcdg_plugin.la
 

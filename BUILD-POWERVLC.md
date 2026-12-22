@@ -204,6 +204,18 @@ Example — rebuild only the G4 slice after editing an interface file:
 extras/package/macosx/build-powervlc.sh g4
 ```
 
+### Optional IOVideoDecode H.264 decoder
+
+The Mac-only IOVideoDecode module is disabled by default. Install
+[IOVideoDecode 1.4 or newer](https://github.com/doctashay/IOVideoDecode), or select
+`--enable-iovideodecode` when bootstrapping contribs to build its static library.
+Expose its `iovideodecode.pc` through `PKG_CONFIG_PATH`, then add
+`--enable-iovideodecode` to `VLC_CONFIGURE_ARGS` for the target build.
+No driver is installed by PowerVLC. Hardware decoding requires a compatible
+driver and progressive 8-bit H.264 4:2:0; unavailable or unsupported hardware
+falls back to another decoder. This first integration copies CPU NV12 output
+into VLC pictures; GPU texture import is not implemented.
+
 ---
 
 ## 3. Merge into a universal bundle
